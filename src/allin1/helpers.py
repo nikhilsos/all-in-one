@@ -1,7 +1,7 @@
 import numpy as np
 import json
 import torch
-
+import os
 from dataclasses import asdict
 from pathlib import Path
 from glob import glob
@@ -94,7 +94,7 @@ def rmdir_if_empty(path: Path):
 
 def save_results(
   results: Union[AnalysisResult, List[AnalysisResult]],
-  out_dir: PathLike,
+  out_dir: os.PathLike,
 ):
   if not isinstance(results, list):
     results = [results]

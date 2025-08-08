@@ -1,59 +1,111 @@
-***Итерации доработки приложения All-in-one
+All-in-One Application Development Iterations
+Iteration 1: Basic Interface and File Management
+Create the main application window using PyQt5.
 
-Итерация 1: Базовый интерфейс и управление файлами
----------------------------------------------------
-1. Создать главное окно приложения на PyQt5.
-2. Добавить панель инструментов с основными действиями:
-   - Копка «Добавить» выбранные файлы/папки в список для анализа.
-   - Кнопка «Удалить» файлы/папки из списка.
-Данные кнопки находятся под виджетом со списком добавленных файлов.
-3. Реализовать виджет со списком добавленных аудиофайлов (список), отображающий папку (где хранится файл), имя файла и статус обработки. Например:
-=Папка 1
-- Файл1.mp3 +
-- Файл2.mp3 -
-Где «+» означает, что файл обработан, а «-», что еще не обрабатывался.
-4. Обеспечить возможность массового добавления файлов (drag&drop, выбор нескольких файлов, каталогов и вложенных каталогов).
-5. Подготовить структуру проекта для будущих расширений GUI. Важно, что все указанные в итерациях элементы находятся в едином, логически устроенном окне, без лишнего переключения между вкладками. Единственное, выбор настроек может быть вынесено в меню «Настройки», а прогресс анализа и логи - во всплывающее окно. Главное, чтобы работа со списком файлов и просмотр полученных данных анализа был на единой вкладке.
-6. Список добавленных файлов должен располагаться слева окна и занимать все окно по высоте. Размеры всех виджетов и таблиц пользователь может регулировать под себя. Последние отрегулированные размеры сохраняются при повторном открытии приложения.
+Add a toolbar with key actions:
 
-Итерация 2: Запуск анализа и управление параметрами
-----------------------------------------------------
-1. Добавить панель или диалог настроек анализа:
-   - Включение/отключение извлечения активаций и эмбеддингов.
-   - Настройка путей к временным каталогам (demix_dir, spec_dir).
-   - Параметры перезаписи/многопроцессности.
-2. Реализовать кнопки для запуска анализа:
-- Кнопка «Анализ выбранных» - запускает анализ выбранных файлов.
-- Кнопка «Анализировать все» - запускает анализ всех добавленных в список файлов. При этом, если в списке уже есть ранее проанализированные файлы, то появляется всплывающее окно с кнопками: «Выберете действие:
-Кнопка «Анализировать только еще не анализированные»;
-Кнопка «Анализировать все».
-3. Обеспечить одновременное выполнение нескольких задач анализа с отображением прогресса (использовать QThread или QtConcurrent). В настройках возможность выбирать – подключать ли выполнение нескольких задача анализа одновременно, или файлы будут анализировать по очереди.
-4. Сохранять параметры между запусками программы (например, через QSettings).
+"Add" button to add selected files/folders to the analysis list.
 
-Итерация 3: Отображение прогресса и логирование
------------------------------------------------
-1. Добавить индикатор общего прогресса и прогресса для каждого файла.
-2. Реализовать окно/панель логов для вывода сообщений из процесса анализа (подключение логгера из allin1).
-3. Сделать возможным прерывание текущего анализа с сохранением уже полученных результатов.
-4. Предусмотреть уведомления об ошибках и успешном завершении.
+"Remove" button to remove files/folders from the list.
+These buttons should be placed below the widget that shows the list of added files.
 
-Итерация 4: Сохранение и просмотр результатов
----------------------------------------------
-1. Добавить настройку места сохранения результатов:
-   - Отдельная папка для каждого файла или общая папка.
-   - Возможность выбирать сохранение по умолчание - файлы анализа сохраняются рядом с исходным файлом.
-- Возможность выбирать, сохранять результаты анализа каждый в отдельном файле, или все в одном файле.
-   - Выбор состава сохраняемых данных (путь к файлу, id файла и сегмента, активации, эмбеддинги, BPM, сегменты и т.п.).
-2. Создать интерфейс просмотра результатов:
-   - Таблица со сводной информацией (путь, BPM, структура и др.).
-   - Просмотр графиков и прослушивание сонфицированных аудио.
-3. Добавить возможность выбора формата экспорта JSON/CSV.
-4. Реализовать экспорт выбранных данных в JSON/CSV, т.е. чтобы пользователь мог выбирать определенный проанализированный файл/файлы для экспорта.
-5. Возможность загружать файл/папки с данными анализа. Если пользователь захочет просмотреть или пересохранить данные анализа, то он может выбрать каталог или отдельные файлы, где хранятся файлы с данными анализа и загрузить их в приложение для просмотра.
+Implement a file list widget that displays added audio files, showing:
 
-Требования и зависимости
-------------------------
-- Python 3.10+
-- PyQt5
-- numpy, librosa и остальные зависимости пакета allin1
-- Опционально: дополнительные библиотеки для улучшенной визуализации (например, pyqtgraph) и упаковки приложения (PyInstaller)
+Folder name (where the file is located)
+
+File name
+
+Processing status
+Example:
+
+diff
+Copy
+Edit
+=Folder 1
+- File1.mp3 +
+- File2.mp3 -
+Where “+” means processed, and “-” means not yet analyzed.
+
+Enable bulk file adding (via drag & drop, multi-select, folders, and nested folders).
+
+Set up the GUI project structure for future expansions.
+All elements mentioned in the iterations should be part of a single, well-structured window without unnecessary tab switching.
+
+Only Settings may be placed in a “Settings” menu.
+
+Analysis progress and logs may be in a pop-up window.
+
+Working with the file list and viewing analysis results should happen on the main screen.
+
+The file list should be on the left side of the window and stretch vertically.
+All widgets and tables should be resizable by the user, and the last used layout should be saved and restored when reopening the app.
+
+Iteration 2: Analysis Launch and Parameter Control
+Add a panel or dialog for analysis settings:
+
+Enable/disable activations and embeddings extraction.
+
+Set paths for temporary folders (demix_dir, spec_dir).
+
+Overwrite options and multiprocessing settings.
+
+Implement buttons to start analysis:
+
+"Analyze Selected" – starts analysis of the selected files.
+
+"Analyze All" – starts analysis of all files in the list.
+If there are already analyzed files, show a pop-up:
+
+"Analyze only unprocessed files"
+
+"Analyze all files"
+
+Support parallel task execution with progress display (via QThread or QtConcurrent).
+
+In settings, allow the user to choose between parallel or sequential processing.
+
+Save user settings between app launches (e.g., using QSettings).
+
+Iteration 3: Progress Display and Logging
+Add a global progress bar and per-file progress indicators.
+
+Implement a log panel or window to show log messages during analysis (using the logger from allin1).
+
+Allow the user to cancel ongoing analysis, preserving already computed results.
+
+Show notifications for errors or successful completion.
+
+Iteration 4: Saving and Viewing Results
+Add settings for result saving:
+
+Separate folder per file or a common folder.
+
+Option to save results next to the original audio file by default.
+
+Option to save each result in a separate file or merge into a single file.
+
+Choose which data to save (file path, file ID, segment ID, activations, embeddings, BPM, segments, etc.).
+
+Create a results viewer interface:
+
+A summary table (with path, BPM, structure, etc.).
+
+Graphs and audio playback of sonified results.
+
+Add export options to JSON and CSV formats.
+
+Enable export of selected analysis data – the user can pick specific analyzed files to export.
+
+Add the ability to load existing analysis files/folders.
+If the user wants to view or re-export old results, they can load a folder or files containing analysis data into the app.
+
+Requirements and Dependencies
+Python 3.10+
+
+PyQt5
+
+numpy, librosa, and all other dependencies from the allin1 package
+
+Optional: additional libraries for enhanced visualization (e.g., pyqtgraph) and for packaging the app (e.g., PyInstaller)
+
+Let me know if you want this translated into a project README or broken into task tickets for a tracker.

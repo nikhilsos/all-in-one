@@ -238,3 +238,7 @@ poetry.toml
 pyrightconfig.json
 
 # End of https://www.toptal.com/developers/gitignore/api/python,macos,linux
+
+# ignore these files
+cuda_12.6.0_560.28.03_linux.run
+natten-0.17.5+torch250cu121-cp311-cp311-linux_x86_64.whl
